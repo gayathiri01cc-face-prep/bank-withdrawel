@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Withdrawal</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(#ffcccc);
+            text-align: center;
+        }
+        .container {
+            background:#d9b3ff;
+            padding: 25px;
+            width: 350px;
+            margin: 60px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        input, button {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color:#e01515;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #cf0808;
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Bank Withdrawal Form</h2>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="text" id="account" placeholder="Enter Account Number">
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+    <input type="number" id="balance" placeholder="Enter Account Balance">
+    <input type="number" id="withdraw" placeholder="Enter Withdraw Amount">
+
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function withdrawMoney() {
+    let name = document.getElementById("name").value;
+    let account = document.getElementById("account").value;
+    let phone = document.getElementById("phone").value;
+    let balance = parseFloat(document.getElementById("balance").value);
+    let withdraw = parseFloat(document.getElementById("withdraw").value);
+
+    if (name === "" || account === "" || phone === "") {
+        document.getElementById("result").innerText = "Please fill all details!";
+        return;
+    }
+
+    if (isNaN(balance) || isNaN(withdraw)) {
+        document.getElementById("result").innerText = "Enter valid numbers!";
+        return;
+    }
+
+    if (withdraw > balance) {
+        document.getElementById("result").innerText = "Insufficient Balance!";
+    } else if (withdraw <= 0) {
+        document.getElementById("result").innerText = "Invalid withdrawal amount!";
+    } else {
+        let remaining = balance - withdraw;
+        document.getElementById("result").innerHTML = 
+            "Name: " + name + "<br>" +
+            "Account No: " + account + "<br>" +
+            "Phone: " + phone + "<br>" +
+            "Withdrawn: ₹" + withdraw + "<br>" +
+            "Remaining Balance: ₹" + remaining;
+    }
+}
+</script>
+
+</body>
+</html>
